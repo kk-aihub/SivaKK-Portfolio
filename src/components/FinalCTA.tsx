@@ -16,6 +16,8 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const ctas = [
     { label: "Let's Build", href: `mailto:${profile.email}?subject=${encodeURIComponent("Let's build something")}`, primary: true, cursor: 'play' },
     { label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link' },
+    { label: 'Instagram', href: profile.links.instagram, cursor: 'link' },
+    { label: 'YouTube', href: profile.links.youtube, cursor: 'link' },
     { label: 'GitHub', href: profile.links.github, cursor: 'link' },
     { label: 'Email', href: `mailto:${profile.email}`, cursor: 'link' },
   ];
@@ -99,3 +101,4 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
     </section>
   );
 }
+

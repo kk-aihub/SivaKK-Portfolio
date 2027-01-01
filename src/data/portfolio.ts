@@ -14,13 +14,14 @@ export const profile = {
   originalLabel: 'A SIVA KK ORIGINAL',
   role: 'Founder & CEO @ TECHINS',
   tagline: ['BE EIE', 'R&D Strategist', 'Community Builder'],
-  intro: 'I am Siva KK, a B.E. Electronics and Instrumentation Engineering student at SRM Valliammai Engineering College, and Founder & CEO of TECHINS. I am building an ecosystem that connects education, research, technology, and innovation so people can learn, investigate, build, and contribute. My work is rooted in community building, team coordination, event organization, project leadership, practical learning, systems thinking, experimentation, collaboration, and responsible innovation. I also lead RensolV and serve as Managing Director at ATTII VERSE. Software development is a capability I am actively learning and building alongside my core engineering and founder work.',
+  intro: 'I am Siva KK, a third-year Electronics and Instrumentation Engineering student entering Semester VI at SRM Valliammai Engineering College, Founder & CEO of TECHINS, CEO of RensolV and Managing Director of ATTII VERSE. I connect education, research, technology and innovation through practical learning, community leadership and responsible experimentation. I currently coordinate the Robotics Club and serve as Tamil Mandram Student Convenor. Two major projects and five student innovations are in development; their details remain confidential. In 2027, I am also introducing my first book, The Purpose of Vaazhkai.',
   location: 'Karur, Tamil Nadu, India',
   email: 'kksivaofficial@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/siva-k-k-founder25112006',
     github: 'https://github.com/kk-aihub',
-    instagram: 'https://www.instagram.com/mr.k.k.siva?psln=MW5mOGgwZm83YXp6aQ%3D%3D&utm_source=qr',
+    instagram: 'https://www.instagram.com/kk_the_founder',
+    youtube: 'https://youtube.com/@kk_thefounder',
     x: 'https://x.com/SivaKk56977367',
   },
   // Add a verified resume PDF URL when ready.
@@ -38,8 +39,8 @@ export const education = [
     school: 'SRM Valliammai Engineering College',
     place: 'Tamil Nadu, India',
     degree: 'B.E. — Electronics and Instrumentation Engineering (EIE)',
-    period: 'Currently pursuing',
-    score: 'Undergraduate studies in progress',
+    period: '2024–2028 · Semester VI',
+    score: 'CGPA 8.10',
   },
   {
     school: 'KARUR SARASWATHY VIDHYALAYA',
@@ -51,14 +52,7 @@ export const education = [
 ];
 
 /** User-provided TECHINS overview metrics. Confirm definitions before using them in formal investor or public reports. */
-export const techinsImpact = [
-  { value: '250+', label: 'Student community members' },
-  { value: '12+', label: 'Internship opportunities facilitated' },
-  { value: '5+', label: 'Projects supported / developed' },
-  { value: '5+', label: 'Flagship innovation projects' },
-  { value: 'Multiple', label: 'Technical research and paper presentations' },
-  { value: '200+', label: 'Volunteer members' },
-];
+export const techinsImpact: Metric[] = [];
 
 export const experience = [
   {
@@ -75,12 +69,12 @@ export const experience = [
   {
     company: 'RensolV',
     role: 'CEO',
-    place: 'Student startup — renewable energy and IoT',
+    place: 'Student startup',
     period: 'Dates not provided',
     points: [
-      'Leading development of a Renewable Energy Monitoring System for Microgrids with an IoT-based monitoring focus.',
-      'Work includes concept development, hardware prototyping, sensor monitoring, dashboard wireframes, and startup documentation.',
-      'Prototype and validation are in progress; performance metrics are not yet verified.',
+      'Leading RensolV; active project details remain confidential.',
+      'Overseeing research, planning and team coordination.',
+      'No confidential implementation details or performance claims are published.',
     ],
   },
   {
@@ -97,11 +91,11 @@ export const experience = [
     company: 'Campus leadership & outreach',
     role: 'Student Leader, Event Coordinator & Campus Outreach Volunteer',
     place: 'College and student communities',
-    period: 'Dates vary; verify individually',
+    period: '2024–Present',
     points: [
-      'Served in student leadership and coordination roles, including class representative, Tamil Mandram coordinator, and college event coordination.',
+      'Served in student leadership and coordination roles, including Robotics Club Coordinator, Tamil Mandram Student Convenor and college event coordination.',
       'Organized and supported student events, project reviews, outreach, and community activities.',
-      'Participated in GeeksforGeeks Campus Mantri outreach; exact dates and official role wording should be confirmed.',
+      'Completed a six-month GeeksforGeeks Campus Mantri role in December 2026.',
     ],
   },
 ];
@@ -129,17 +123,9 @@ export const projects: Project[] = [
     id: 'techins', title: 'TECHINS', year: '2024–Present', genre: 'EdTech • Research • Technology • Innovation',
     logline: 'An ecosystem connecting education, research, technology, and innovation to develop knowledge, capabilities, and practical solutions. TECHINS helps people learn, investigate, build, and contribute.',
     stack: ['Education', 'Research', 'Technology', 'Innovation', 'Community Development', 'Practical Learning'],
-    build: ['Founded and lead an ecosystem connecting learning with practical application.', 'Coordinate community-building, teams, events, student initiatives, and project activities.', 'Promote practical learning, systems thinking, experimentation, collaboration, and responsible innovation.'],
+    build: ['Founded and lead an ecosystem connecting learning with practical application.', 'Coordinate community-building, teams, events, student initiatives, and project activities.', 'Promote practical learning and responsible innovation. Preparing for the next recruitment cycle.'],
     features: ['Education–research–technology–innovation ecosystem', 'Community building and coordination', 'Practical learning and project support', 'FAI: Foundation → Application → Innovation'],
-    metrics: [{ value: '250+', label: 'Student community members' }, { value: '12+', label: 'Internship opportunities facilitated' }, { value: '5+', label: 'Projects supported / developed' }, { value: '5+', label: 'Flagship innovation projects' }, { value: 'Multiple', label: 'Technical research and paper presentations' }, { value: '200+', label: 'Volunteer members' }], palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' }, motif: 'flow',
-  },
-  {
-    id: 'rensolv', title: 'RensolV — Renewable Energy Monitoring', year: 'In development', genre: 'IoT • Renewable Energy • Microgrids',
-    logline: 'A renewable energy monitoring concept for microgrids using IoT-based sensing and monitoring.',
-    stack: ['IoT', 'Sensors', 'Embedded Systems', 'Renewable Energy'],
-    build: ['Developing the concept and hardware prototype.', 'Working on sensor monitoring, dashboard wireframes, and startup documentation.'],
-    features: ['IoT-based monitoring concept', 'Sensor data monitoring', 'Dashboard wireframes', 'Prototype and validation work'],
-    metrics: [], palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' }, motif: 'flow',
+    metrics: [], palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' }, motif: 'flow',
   },
   {
     id: 'desolenator', title: 'DESOLENATOR', year: 'Academic project', genre: 'Solar Energy • Water Purification',
@@ -148,46 +134,12 @@ export const projects: Project[] = [
     features: ['Solar-powered purification concept', 'Sustainable engineering focus'], metrics: [], palette: { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' }, motif: 'flow',
   },
   {
-    id: 'trioseivor', title: 'TRIOSEIVOR', year: 'In development', genre: 'Engineering Innovation',
-    logline: 'An upgraded engineering project concept under development.', stack: ['Engineering Design', 'Concept Development'],
-    build: ['Concept development and exploration; detailed implementation and technology stack need confirmation.'],
-    features: ['Engineering innovation concept'], metrics: [], palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' }, motif: 'shield',
-  },
-  {
     id: 'saaid', title: 'SAAID — Smart Alcohol Access ID', year: 'Research / competition', genre: 'Identification • Access Control • Electronics',
     logline: 'A research-paper project exploring a smart identification and alcohol-access control concept.',
     stack: ['Identification Systems', 'Electronics', 'Access-Control Concept'],
-    build: ['Developed the concept as a research paper and presented it at the Xploits event hosted by the SRM Valliammai Engineering College IT Department.', 'Won second prize; implementation details and exact event date should be added after verification.'],
+    build: ['Developed the concept as a research paper and presented it at the Xploits event hosted by the SRM Valliammai Engineering College IT Department.', 'Won second prize on 14 February 2026.'],
     features: ['Smart identification/access-control concept', 'Research-paper presentation'], metrics: [{ value: '2nd Prize', label: 'Xploits — SRM VEC IT Department' }],
     palette: { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' }, motif: 'shield',
-  },
-  {
-    id: 'smart-attendance', title: 'Smart Attendance', year: 'Academic project', genre: 'Electronics • Smart Monitoring',
-    logline: 'A smart attendance system explored as an electronics and monitoring project.', stack: ['Electronics', 'Smart Monitoring'],
-    build: ['Project exploration and development; implementation details need confirmation.'], features: ['Smart attendance concept'], metrics: [], palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' }, motif: 'tenants',
-  },
-  {
-    id: 'poseidon', title: 'POSEIDON', year: 'Project exploration', genre: 'Engineering Innovation',
-    logline: 'An engineering innovation project in the user’s project portfolio; detailed description is to be confirmed.', stack: ['Engineering Design'],
-    build: ['Concept and development exploration. Detailed scope, technologies, and status need confirmation.'], features: ['Project concept'], metrics: [], palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' }, motif: 'flow',
-  },
-  {
-    id: 'kabadi-x', title: 'KABADI-X', year: 'Project development', genre: 'E-Waste • Sustainability',
-    logline: 'An e-waste management solution focused on sustainability and responsible disposal.', stack: ['E-Waste Management', 'Sustainability', 'Engineering Innovation'],
-    build: ['Developing the concept and solution approach; deployment and impact metrics are not yet verified.'], features: ['E-waste management concept', 'Sustainability focus'], metrics: [], palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' }, motif: 'flow',
-  },
-  {
-    id: 'vision-aegis', title: 'VISION AEGIS', year: 'Details to confirm', genre: 'Technology Innovation',
-    logline: 'A technology innovation project; specific problem statement and implementation details need confirmation.', stack: ['Technology Innovation'],
-    build: ['Project name recorded; scope, technologies, and status need confirmation.'], features: ['Project concept'], metrics: [], palette: { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' }, motif: 'shield',
-  },
-  {
-    id: 'smart-charger', title: 'ESP32 Smart Charger', year: 'Prototype / testing', genre: 'Embedded Systems • Battery Monitoring',
-    logline: 'An ESP32-based lead-acid battery charger prototype with an I²C LCD and relay integration.',
-    stack: ['ESP32', 'I²C LCD (0x27)', 'PCF8574T', 'Single-Channel Relay', '12V Lead-Acid Battery'],
-    build: ['Integrated and troubleshot the ESP32, LCD, relay, and battery-monitoring setup.', 'Prototype readings and power-supply behaviour require further validation before publishing performance claims.'],
-    features: ['I²C LCD display', 'Relay integration', 'Battery voltage monitoring', 'Hardware troubleshooting'], metrics: [],
-    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' }, motif: 'flow',
   },
   {
     id: 'portfolio-website', title: 'Personal Portfolio Website', year: 'In development', genre: 'Web Development • Personal Branding',
@@ -209,17 +161,76 @@ export type Achievement = {
 };
 
 export const achievements: Achievement[] = [
-  { id: 'ncsc-state', title: 'State Winner', org: 'National Children’s Science Congress (NCSC)', detail: 'State-level recognition reported by the user. Year and certificate link to be confirmed.', laurel: 'State Level' },
-  { id: 'ncsc-district', title: 'District Winner', org: 'National Children’s Science Congress (NCSC)', detail: 'District-level recognition reported by the user. Year and certificate link to be confirmed.', laurel: 'District Level' },
-  { id: 'sih-2025', title: 'Smart India Hackathon 2025', org: 'SRM VEC Internal Round • SensorSquad', detail: 'Participated in the internal round; exact award/result wording should be confirmed before presenting it as a win.', laurel: 'Hackathon' },
-  { id: 'saaid-xploits', title: 'Second Prize', org: 'Xploits • SRM VEC IT Department', detail: 'SAAID research paper received second prize; prize amount reported as ₹750. Event date not provided.', laurel: 'Research Presentation' },
-  { id: 'best-volunteer', title: 'Best Volunteer', org: 'Organization not specified', detail: 'Recognition reported by the user; organization, date, and evidence link need confirmation.', laurel: 'Volunteer Recognition' },
-  { id: 'outstanding-volunteer', title: 'Outstanding Volunteer', org: 'Organization not specified', detail: 'Recognition reported by the user; organization, date, and evidence link need confirmation.', laurel: 'Volunteer Recognition' },
-  { id: 'fabriquathon-2026', title: 'Fabriquathon 2K26', org: 'National-level 24-hour hardware hackathon', detail: 'Participated through TECHINS sponsorship/association; supported project reviews, interacted with participants and industry representatives, and spoke about TECHINS. Received a bouquet and shield from event staff/panel. Keep this as participation/engagement, not a competition win.', laurel: 'Event Participation' },
-  { id: 'badminton-doubles', title: 'Badminton Doubles Winner', org: 'House of Mars • College Sports', detail: 'Doubles event winner; event date not provided.', laurel: 'Sports' },
-  { id: 'national-conference', title: 'Research Paper Presentation', org: 'National Conference', detail: 'Participated with one research paper. Conference name, paper title, and date need confirmation.', laurel: 'Research' },
-  { id: 'worldskills-2028', title: 'WorldSkills Competition 2028 Registration', org: 'Renewable Energy', detail: 'Registered for the individual Renewable Energy skill. Registration is confirmed; no later-stage qualification is claimed.', laurel: 'Registered' },
-  { id: 'gfg-campus-mantri', title: 'Campus Mantri', org: 'GeeksforGeeks', detail: 'Six-month campus outreach role reported by the user; exact dates and official title need confirmation.', laurel: 'Campus Outreach' },
+  {
+    "id": "entrepreneur",
+    "title": "Young Business Entrepreneur of the Year",
+    "org": "TECHINS Excellence Awards",
+    "detail": "Awarded 24 July 2026.",
+    "laurel": "Entrepreneurship"
+  },
+  {
+    "id": "career",
+    "title": "Career Catalyst-Thon Winner",
+    "org": "SRM VEC · Department of English",
+    "detail": "Winner, 17 August 2026.",
+    "laurel": "Competition"
+  },
+  {
+    "id": "sih-2025",
+    "title": "Smart India Hackathon 2025",
+    "org": "SRM VEC · EIE Internal Round",
+    "detail": "First place in the department internal round, 25 September 2025.",
+    "laurel": "Hackathon"
+  },
+  {
+    "id": "saaid-xploits",
+    "title": "Second Prize · Xploits",
+    "org": "SRM VEC · Department of IT",
+    "detail": "SAAID research paper, 14 February 2026.",
+    "laurel": "Research"
+  },
+  {
+    "id": "ncsc",
+    "title": "NCSC 2023 Winner",
+    "org": "Sree Sakthi Engineering College",
+    "detail": "Recognised for TRIOSEIVOR-I, 4 December 2023.",
+    "laurel": "Science"
+  },
+  {
+    "id": "volunteer",
+    "title": "Best Volunteer Award",
+    "org": "Vidhaigal Thanaaravala Amaipu",
+    "detail": "Recognition at Mupperum Vizha, reported April 2026.",
+    "laurel": "Community"
+  },
+  {
+    "id": "speaker",
+    "title": "Invited Guest Lecturer",
+    "org": "Meenakshi Sundararajan Engineering College",
+    "detail": "Guest lecture on microcontrollers and IoT.",
+    "laurel": "Speaking"
+  },
+  {
+    "id": "badminton",
+    "title": "Badminton Doubles Winner",
+    "org": "House of Mars · College Sports League",
+    "detail": "First place, February 2026.",
+    "laurel": "Sports"
+  },
+  {
+    "id": "code",
+    "title": "Code for Change",
+    "org": "Karpaga Vinayaga College · CSI",
+    "detail": "24-hour hackathon event coordinator, February 2026.",
+    "laurel": "Leadership"
+  },
+  {
+    "id": "fabriquathon",
+    "title": "Fabriquathon 2K26",
+    "org": "National-level hardware hackathon",
+    "detail": "TECHINS associate sponsorship and project review contribution.",
+    "laurel": "Industry Engagement"
+  }
 ];
 
 export type Certification = {
@@ -320,12 +331,12 @@ export const skillEvidence: Record<string, string[]> = {
   Python: ['Programming foundations; project-level proficiency to be verified'],
   HTML: ['Beginner web-development learning'],
   JavaScript: ['Personal portfolio website customization — learning'],
-  ESP32: ['ESP32 Smart Charger prototype'],
+  ESP32: ['Embedded systems practice'],
   Arduino: ['Embedded project exploration'],
   'Raspberry Pi Pico': ['Hardware project exploration'],
-  Sensors: ['RensolV renewable-energy monitoring concept', 'Embedded systems projects'],
-  'Relay Modules': ['ESP32 Smart Charger prototype'],
-  'I²C LCD / OLED': ['ESP32 Smart Charger prototype'],
+  Sensors: ['Instrumentation coursework and research', 'Embedded systems projects'],
+  'Relay Modules': ['Embedded systems practice'],
+  'I²C LCD / OLED': ['Embedded systems practice'],
   'Arduino IDE': ['ESP32 and Arduino project work'],
   ThingSpeak: ['IoT project exploration'],
   OpenCV: ['Computer-vision learning and project exploration'],
@@ -339,7 +350,7 @@ export const skillEvidence: Record<string, string[]> = {
   Canva: ['Design and event assets'],
   Figma: ['Dashboard wireframes and interface design exploration'],
   Instrumentation: ['Electronics and Instrumentation Engineering studies'],
-  'Renewable Energy': ['RensolV microgrid monitoring concept', 'WorldSkills Renewable Energy registration'],
+  'Renewable Energy': ['Renewable energy learning', 'WorldSkills Renewable Energy registration'],
   'Startup Leadership': ['TECHINS', 'RensolV', 'ATTII VERSE'],
   'Community Building': ['TECHINS student community initiatives'],
   'Event Coordination': ['College events and student initiatives'],
@@ -393,7 +404,7 @@ export const seasons: Season[] = [
         description:
           'Pursuing Electronics and Instrumentation Engineering at SRM Valliammai Engineering College, connecting electronics, measurement, sensors, and control systems.',
         tags: ['EIE', 'Electronics', 'Instrumentation'],
-        runtime: 'Currently pursuing',
+        runtime: 'Semester VI · CGPA 8.10',
         palette: ocean,
       },
       {
@@ -452,10 +463,10 @@ export const seasons: Season[] = [
     episodes: [
       {
         code: 'S03 E01',
-        title: 'The Microgrid Mission',
+        title: 'Research in Progress',
         description:
-          'RensolV explores IoT-based renewable-energy monitoring for microgrids, bringing sensors, hardware concepts, and monitoring interfaces together.',
-        tags: ['RensolV', 'IoT', 'Renewable Energy'],
+          'Leading two major confidential projects and supporting five student innovations in development.',
+        tags: ['Research', 'Innovation', 'Confidential'],
         runtime: 'Concept / development',
         palette: ocean,
       },
@@ -463,8 +474,8 @@ export const seasons: Season[] = [
         code: 'S03 E02',
         title: 'The Hardware Lab',
         description:
-          'Developing an ESP32-based lead-acid battery charger prototype with an I²C LCD, PCF8574T interface, and relay integration.',
-        tags: ['ESP32', 'Battery Monitoring', 'Embedded Systems'],
+          'Learning by building, with a focus on instrumentation, electronics and practical engineering.',
+        tags: ['Electronics', 'Instrumentation', 'Embedded Systems'],
         runtime: 'Prototype / testing',
         palette: jade,
       },
@@ -472,8 +483,8 @@ export const seasons: Season[] = [
         code: 'S03 E03',
         title: 'Engineering for Impact',
         description:
-          'DESOLENATOR explores solar-powered water purification, while KABADI-X explores e-waste management. SAAID represents the research and presentation side of the journey.',
-        tags: ['DESOLENATOR', 'KABADI-X', 'SAAID'],
+          'Historical public work includes DESOLENATOR and the SAAID research presentation. Current project specifics are private.',
+        tags: ['DESOLENATOR', 'Research', 'SAAID'],
         runtime: 'Project development',
         palette: violet,
       },
@@ -521,13 +532,13 @@ export type TopPick = { label: string; title: string; detail: string; palette: P
 
 export const topPicks: TopPick[] = [
   { label: 'Founder & CEO', title: 'TECHINS', detail: 'EdTech • Foundation → Application → Innovation', palette: jade },
-  { label: 'Renewable Energy', title: 'RensolV', detail: 'IoT-based microgrid monitoring concept', palette: ocean },
+  { label: 'Startup Leadership', title: 'RensolV', detail: 'CEO · active development is confidential', palette: ocean },
   { label: 'Engineering', title: 'Electronics & Instrumentation', detail: 'Undergraduate at SRM Valliammai Engineering College', palette: violet },
   { label: 'Research Recognition', title: 'SAAID', detail: 'Second prize at Xploits • SRM VEC IT Department', palette: crimson },
-  { label: 'Embedded Project', title: 'ESP32 Smart Charger', detail: 'Battery monitoring, I²C LCD, and relay integration', palette: ocean },
-  { label: 'Sustainability', title: 'DESOLENATOR & KABADI-X', detail: 'Solar water purification and e-waste management concepts', palette: jade },
+  { label: 'Embedded Project', title: 'Confidential R&D', detail: 'Two major ongoing projects', palette: ocean },
+  { label: 'Sustainability', title: 'DESOLENATOR', detail: 'Historical solar water purification project', palette: jade },
   { label: 'Leadership', title: 'ATTII VERSE', detail: 'Managing Director', palette: amber },
-  { label: 'Competition', title: 'WorldSkills 2028', detail: 'Registered in Renewable Energy; no later qualification claimed', palette: violet },
+  { label: 'Author', title: 'The Purpose of Vaazhkai', detail: 'First book · 2027', palette: violet },
   { label: 'Community', title: 'Student Initiatives', detail: 'Event coordination, outreach, and project activities', palette: crimson },
   { label: 'Current Focus', title: 'Practical Engineering & Leadership', detail: 'Instrumentation, IoT, community building, and responsible innovation', palette: ocean },
 ];
@@ -539,9 +550,9 @@ export const introSlides: IntroSlide[] = [
   { kicker: 'Introduction', title: 'Siva KK', lines: ['Electronics and Instrumentation Engineering student', 'Founder & CEO of TECHINS • CEO of RensolV • Managing Director at ATTII VERSE'], chips: ['Engineering', 'Entrepreneurship'] },
   { kicker: 'Mission', title: 'Connecting Knowledge to Action', lines: ['TECHINS connects education, research, technology, and innovation.', 'We help people learn, investigate, build, and contribute.', 'Foundation → Application → Innovation'], chips: ['EdTech', 'Research', 'Practical Innovation'] },
   { kicker: 'Engineering', title: 'From Sensors to Systems', lines: ['IoT, embedded systems, instrumentation, and renewable energy monitoring.', 'Building prototypes and learning through practical project work.'], chips: ['ESP32', 'IoT', 'Renewable Energy'] },
-  { kicker: 'Projects', title: 'Practical Innovation', lines: ['RensolV — microgrid monitoring concept', 'SAAID — research paper recognised at Xploits', 'ESP32 Smart Charger — hardware prototype'], chips: ['IoT', 'Research', 'Embedded'] },
+  { kicker: 'Projects', title: 'Practical Innovation', lines: ['Two ongoing major projects — confidential', 'Five student innovations in development', 'SAAID — research paper recognised at Xploits'], chips: ['IoT', 'Research', 'Embedded'] },
   { kicker: 'Leadership', title: 'Building Communities', lines: ['TECHINS • ATTII VERSE • student initiatives', 'Event coordination, project reviews, and student outreach.'], chips: ['Leadership', 'Community'] },
-  { kicker: 'Achievements', title: 'Learning on Every Stage', lines: ['NCSC district/state recognition reported', 'Badminton doubles winner', 'Registered for WorldSkills 2028 Renewable Energy'], chips: ['Science', 'Sports', 'Renewable Energy'] },
+  { kicker: 'Achievements', title: 'Learning on Every Stage', lines: ['NCSC 2023 winner', 'Badminton doubles winner', 'Young Business Entrepreneur of the Year 2026'], chips: ['Science', 'Sports', 'Renewable Energy'] },
   { kicker: 'Current mission', title: 'Build. Learn. Contribute.', lines: ['Growing as an electronics and instrumentation engineer while leading communities, exploring practical projects, and learning software development.'], chips: ['Instrumentation', 'IoT', 'Community Building'] },
 ];
 
@@ -592,5 +603,6 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Selected projects, roles & focus areas', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
   moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments • ${certifications.length} Certifications`, palette: crimson },
-  story: { nav: 'Resume', card: 'The Full Story', meta: 'Professional profile • Resume link to be added', palette: violet },
+  story: { nav: 'Resume', card: 'The Full Story', meta: 'Professional profile • Updated 2027 resume', palette: violet },
 };
+

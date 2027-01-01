@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/books", "destination": "/index.html" },
+    { "source": "/books/vaazhkai/:path*", "destination": "/index.html" },
+    { "source": "/admin/books", "destination": "/index.html" }
+  ]
+}
