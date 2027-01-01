@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BookCover } from './BookFeature';
 import { BACK, BOOK_PATH, chapters, demoPages, FRONT, READ_PATH, SUBTITLE, TITLE } from './data';
-import { change, loadReader, request, type BookPage, type ReaderState, type Review } from './client';
+import { change, loadReader, request, saveProgress, type BookPage, type ReaderState, type Review } from './client';
 import { useMedia, useReducedMotionPref } from '../hooks/useMedia';
 import { EASE } from '../components/fx';
 
@@ -18,12 +18,12 @@ function ShareGate({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)
   const [notice,setNotice]=useState('');
   const [error,setError]=useState('');
   const link=location.origin+BOOK_PATH+(state.mode==='live'?'?ref='+encodeURIComponent(state.id):'');
-  const message=TITLE+' — '+SUBTITLE+' Read the book by Siva K K: '+link;
+  const message='We all live. But how many of us truly understand life?\n\n📖 *'+TITLE+'*\nBy Siva K K\n\n12 chapters. 115 pages. A different perspective on happiness, ambition, relationships, time and life itself.\n\n*'+SUBTITLE+'*\n\nRead the book for free:\n'+link;
   const share=async()=>{
     setError('');setNotice('');
     try {
-      if(navigator.share){await navigator.share({title:TITLE,text:SUBTITLE,url:link});}
-      else if(navigator.clipboard){await navigator.clipboard.writeText(link);setNotice('Link copied. Share it with someone, then confirm.');}
+      if(navigator.share){await navigator.share({title:TITLE,text:message.replace(/\*/g,'')});}
+      else if(navigator.clipboard){await navigator.clipboard.writeText(message);setNotice('Invitation copied. Share it with someone, then confirm.');}
       else {setNotice('Copy the link below and share it manually.');}
       setReady(true);
     }catch(e){if((e as Error).name!=='AbortError')setError('Sharing is unavailable. Copy the link below.');}
@@ -48,6 +48,23 @@ function ShareGate({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)
     {error&&<ErrorBox message={error}/>}
   </section>;
 }
+function ReaderAccess({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>void}) {
+  const [code,setCode]=useState(''),[input,setInput]=useState(''),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[error,setError]=useState('');
+  if(state.mode!=='live')return null;
+  const run=async(fn:()=>Promise<void>)=>{if(busy)return;setBusy(true);setError('');setStatus('');try{await fn();}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+  return <details className="bk-gate">
+    <summary className="bk-text-link">{state.unlocked?'Save access or sign in on another device':'Already unlocked? Sign in with your reading key'}</summary>
+    <p className="bk-small">Your reading position and unlocked access are saved automatically on this browser. Use a private reading key to return on a different device or after clearing cookies.</p>
+    {state.unlocked&&<><button className="bk-button bk-quiet" disabled={busy} onClick={()=>void run(async()=>{const result=await request<{code:string}>('recovery',{});setCode(result.code);})}>Get my private reading key</button>
+      {code&&<><input className="bk-input" aria-label="Private reading key" readOnly value={code} onFocus={e=>e.target.select()}/><button className="bk-button bk-quiet" onClick={()=>void run(async()=>{await navigator.clipboard.writeText(code);setStatus('Reading key copied. Keep it somewhere private.');})}>Copy reading key</button><p className="bk-small">Keep this key private. Anyone with it can access your reading session. It expires after one year.</p></>}
+    </>}
+    <form onSubmit={e=>{e.preventDefault();void run(async()=>{const restored=await request<ReaderState>('restore',{code:input.trim()});setInput('');setCode('');onChange(restored);location.assign(READ_PATH);});}}>
+      <label className="bk-small">Sign in with an existing reading key<input className="bk-input" type="password" autoComplete="off" maxLength={200} required value={input} onChange={e=>setInput(e.target.value)} placeholder="Paste your private reading key"/></label>
+      <button className="bk-button bk-primary" disabled={busy||!input.trim()}>{busy?'Please wait…':'Restore access & continue'}</button>
+    </form>
+    {status&&<p role="status" className="bk-small">{status}</p>}{error&&<ErrorBox message={error}/>}
+  </details>;
+}
 function Landing({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>void}) {
   const [back,setBack]=useState(false);
   const [reviews,setReviews]=useState<Review[]>([]);
@@ -66,7 +83,7 @@ function Landing({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>
         <p className="bk-subtitle">{SUBTITLE}</p>
         <p>What does it mean to live, rather than simply exist? A thoughtful journey across identity, expectations, attention, emotions, relationships and the time we have.</p>
         <div className="bk-meta"><span>12 chapters</span><span>115 pages</span><span>2027 · First edition</span></div>
-        {state.unlocked?<div className="bk-gate"><h2>Your copy is unlocked.</h2><p>{state.completed?'You have completed the book. Revisit any page anytime.':'Your reading room is ready. Make yourself comfortable.'}</p><a className="bk-button bk-primary" href={READ_PATH}>{state.page>1?'Continue reading':'Open the book'} ↗</a></div>:<ShareGate state={state} onChange={onChange}/>}
+        {state.unlocked?<div className="bk-gate"><h2>Your copy is unlocked.</h2><p>{state.completed?'You have completed the book. Revisit any page anytime.':'Your reading room is ready. Your place is saved automatically.'}</p><a className="bk-button bk-primary" href={READ_PATH}>{state.page>1?'Continue reading · Page '+state.page:'Open the book'} ↗</a></div>:<ShareGate state={state} onChange={onChange}/>}<ReaderAccess state={state} onChange={onChange}/>
       </motion.div>
     </main>
     <section className="bk-content-section"><span className="bk-kicker">Inside the book</span><h2>Twelve chapters. One life.</h2><div className="bk-index-grid">{chapters.slice(1,13).map(([name,page],i)=><div key={page}><span>{String(i+1).padStart(2,'0')}</span><strong>{name}</strong><small>p. {page}</small></div>)}</div></section>
@@ -122,7 +139,7 @@ function Reader({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>v
   const [sound,setSound]=useState(!!prefs.sound),[textMode,setTextMode]=useState(!!prefs.text);
   const [marks,setMarks]=useState<number[]>(Array.isArray(prefs.marks)?prefs.marks.filter(n=>Number.isInteger(n)&&n>=1&&n<=total):[]);
   const [page,setPage]=useState(Math.max(1,Math.min(total,state.page||1)));
-  const [opened,setOpened]=useState(false),[finished,setFinished]=useState(false),[closing,setClosing]=useState(false);
+  const [opened,setOpened]=useState(state.page>1),[finished,setFinished]=useState(false),[closing,setClosing]=useState(false);
   const [panel,setPanel]=useState<'contents'|'settings'|null>(null);
   const [pages,setPages]=useState<Record<number,BookPage>>({});
   const cachedPages=useRef<Record<number,BookPage>>({});
@@ -159,11 +176,12 @@ function Reader({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>v
   useEffect(()=>{return ()=>window.clearTimeout(flipTimer.current);},[]);
   useEffect(()=>{
     if(!opened||finished||!pages[current])return;
-    const id=window.setTimeout(()=>{change(state,'progress',{page:current,viewed:displayedEnd}).then(onChange).catch(e=>setProgressError(e.message||'Progress could not be saved.'));},500);
-    return ()=>window.clearTimeout(id);
+    let active=true;
+    saveProgress(state,page,displayedEnd).then(n=>{if(active){onChange(n);setProgressError('');}}).catch(e=>{if(active)setProgressError(e.message||'Progress could not be saved.');});
+    return ()=>{active=false;};
   // State is updated by this effect; only a different visible page should trigger it.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[current,opened,finished,!!pages[current],displayedEnd]);
+  },[current,page,opened,finished,!!pages[current],displayedEnd]);
   const go=useCallback((destination:number)=>{
     const bounded=Math.max(1,Math.min(total,destination));
     const target=wide?bounded-(bounded%2===0?1:0):bounded;
@@ -181,7 +199,7 @@ function Reader({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>v
   },[current,finished,go,opened,panel,step]);
   const complete=async()=>{
     if(saving||closing)return;setSaving(true);setProgressError('');
-    try{const saved=await change(state,'progress',{page:current,viewed:displayedEnd});const n=await change(saved,'complete',{page:displayedEnd});onChange(n);setClosing(true);if(sound)turnSound();flipTimer.current=window.setTimeout(()=>{setFinished(true);setClosing(false);},reduced?0:900);}
+    try{const saved=await saveProgress(state,current,displayedEnd);const n=await change(saved,'complete',{page:displayedEnd});onChange(n);setClosing(true);if(sound)turnSound();flipTimer.current=window.setTimeout(()=>{setFinished(true);setClosing(false);},reduced?0:900);}
     catch(e){setProgressError((e as Error).message);}finally{setSaving(false);}
   };
   useEffect(()=>{
@@ -210,7 +228,7 @@ function Reader({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>v
         </div>
         {closing&&<div className="bk-close-cover"><img src={FRONT} alt="Closing book"/></div>}
       </motion.div>
-      <div className="bk-reader-bottom"><div className="bk-progress-track" role="progressbar" aria-label="Reading position" aria-valuemin={0} aria-valuemax={total} aria-valuenow={displayedEnd}><span style={{width:(displayedEnd/total*100)+'%'}}/></div><div className="bk-reader-controls"><button className="bk-button bk-quiet" disabled={current===1||!!turn} onClick={()=>go(current-step)}>← Previous</button><label className="bk-page-status">Page {current}{wide&&displayedEnd>current?'–'+displayedEnd:''} / {total}<input aria-label="Jump to page" type="range" min={1} max={total} value={current} onChange={e=>go(Number(e.target.value))}/></label>{displayedEnd>=total?<button className="bk-button bk-primary" disabled={saving||closing||!pages[displayedEnd]} onClick={complete}>{saving?'Saving…':'Finish book'}</button>:<button className="bk-button bk-quiet" disabled={!!turn} onClick={()=>go(current+step)}>Next →</button>}</div>{progressError&&<ErrorBox message={progressError}/>}<p className="bk-small">Swipe or use arrow keys to turn pages. Your place is saved in this browser.</p></div>
+      <div className="bk-reader-bottom"><div className="bk-progress-track" role="progressbar" aria-label="Reading position" aria-valuemin={0} aria-valuemax={total} aria-valuenow={displayedEnd}><span style={{width:(displayedEnd/total*100)+'%'}}/></div><div className="bk-reader-controls"><button className="bk-button bk-quiet" disabled={current===1||!!turn} onClick={()=>go(current-step)}>← Previous</button><label className="bk-page-status">Page {current}{wide&&displayedEnd>current?'–'+displayedEnd:''} / {total}<input aria-label="Jump to page" type="range" min={1} max={total} value={current} onChange={e=>go(Number(e.target.value))}/></label>{displayedEnd>=total?<button className="bk-button bk-primary" disabled={saving||closing||!pages[displayedEnd]} onClick={complete}>{saving?'Saving…':'Finish book'}</button>:<button className="bk-button bk-quiet" disabled={!!turn} onClick={()=>go(current+step)}>Next →</button>}</div>{progressError&&<ErrorBox message={progressError}/>}<p className="bk-small">Swipe or use arrow keys to turn pages. Your place is saved automatically. Use your private reading key in Book details to return on another device.</p></div>
     </>}
   </div>;
 }

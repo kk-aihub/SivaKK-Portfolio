@@ -57,6 +57,24 @@ test('preview is safe; live content and review moderation require server authori
     assert.equal((await call('page','GET',undefined,cookie+'tampered',{query:{page:1}})).status,401);
     for(let i=1;i<=3;i++){const c=await call('confirm','POST',{},cookie);assert.equal(c.body.shares,i);}
     assert.equal((await call('confirm','POST',{},cookie)).body.shares,3);
+    // A referral ID or ordinary cookie is not a recovery credential.
+    assert.equal((await call('restore','POST',{code:initial.body.id})).status,401);
+    assert.equal((await call('restore','POST',{code:cookie.split('=')[1]})).status,401);
+    assert.equal((await call('recovery','POST',{},'')).status,401);
+    const recovery=await call('recovery','POST',{},cookie);
+    assert.equal(recovery.status,200);
+    assert.equal((await call('restore','POST',{code:recovery.body.code+'x'})).status,401);
+    assert.equal((await call('page','GET',undefined,'kk_reader='+recovery.body.code,{query:{page:1}})).status,401);
+    assert.equal((await call('restore','POST',{code:recovery.body.code},'',{headers:{origin:'https://other.test'}})).status,403);
+    await call('progress','POST',{page:32,viewed:33},cookie);
+    const restore=await call('restore','POST',{code:recovery.body.code});
+    assert.equal(restore.status,200);assert.equal(restore.body.id,initial.body.id);
+    assert.equal(restore.body.unlocked,true);assert.equal(restore.body.page,32);
+    const restoredCookie=restore.headers['Set-Cookie'].split(';')[0];
+    const revisited=await call('state','GET',undefined,restoredCookie);
+    assert.equal(revisited.body.page,32);
+    assert(revisited.headers['Set-Cookie'].includes('Max-Age=7776000'));
+    assert.equal((await call('page','GET',undefined,restoredCookie,{query:{page:1}})).status,200);
     const pg=await call('page','GET',undefined,cookie,{query:{page:115}});assert.equal(pg.body.text,'Private mocked page');
     assert.equal(pg.headers['Cache-Control'],'private, no-store, max-age=0');
     assert.equal((await call('review','POST',{rating:5,name:'Test',review:'test'},cookie)).status,403);

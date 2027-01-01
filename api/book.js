@@ -13,8 +13,8 @@ function config(){
   const u=new URL(base);if(u.protocol!=='https:')fail(503,'Invalid private service configuration.');
   return {base,key,secret};
 }
-function signed(payload,cfg){
-  const v=payload+'.'+(Math.floor(Date.now()/1000)+TTL);
+function signed(payload,cfg,ttl=TTL){
+  const v=payload+'.'+(Math.floor(Date.now()/1000)+ttl);
   return v+'.'+createHmac('sha256',cfg.secret).update(v).digest('base64url');
 }
 function verify(value,cfg){
@@ -55,7 +55,7 @@ function sameOrigin(req){
 }
 async function storedPage(cfg,page){const row=(await db(cfg,'book_pages?page=eq.'+page+'&select=page,text,path'))[0];if(!row)fail(503,'This page has not been uploaded.');return row;}
 const getActions=['state','page','image','reviews','admin'];
-const postActions=['confirm','progress','heartbeat','complete','review','login','logout','moderate'];
+const postActions=['confirm','progress','heartbeat','complete','review','login','logout','moderate','recovery','restore'];
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store, max-age=0');
  res.setHeader('X-Content-Type-Options','nosniff');
@@ -80,8 +80,19 @@ export default async function handler(req,res){
       const ref=String(req.query.ref||'');
       const referrer=UUID.test(ref)?await existing(cfg,ref):null;
       row=(await db(cfg,'book_readers','POST',{id:randomUUID(),referred_by:referrer?.id||null}))[0];
-      setCookie(res,'kk_reader',signed(row.id,cfg));
     }
+    setCookie(res,'kk_reader',signed(row.id,cfg));
+    return json(200,await state(cfg,row));
+  }
+  // Recovery credentials are purpose-bound, never the public referral ID.
+  if(action==='restore'){
+    await limit(cfg,'restore:'+ipKey(req,cfg),10,900);
+    const b=input(req);
+    const key=typeof b.code==='string'&&b.code.length<=200?verify(b.code.trim(),cfg):null;
+    const target=key?.startsWith('resume:')?key.slice(7):null;
+    const row=await existing(cfg,target);
+    if(!row||row.shares!==3)fail(401,'Invalid or expired reading key.');
+    setCookie(res,'kk_reader',signed(row.id,cfg));
     return json(200,await state(cfg,row));
   }
   if(action==='reviews'){
@@ -117,6 +128,9 @@ export default async function handler(req,res){
     return json(200,await state(cfg,await existing(cfg,row.id)));
   }
   if(row.shares!==3)fail(403,'Confirm three shares before opening the book.');
+  if(action==='recovery'){
+    return json(200,{code:signed('resume:'+row.id,cfg,365*24*60*60)});
+  }
   if(action==='page'||action==='image'){
     const page=integer(req.query.page,1,115),meta=await storedPage(cfg,page);
     if(action==='page')return json(200,{page,text:meta.text,image:'/api/book?action=image&page='+page});
