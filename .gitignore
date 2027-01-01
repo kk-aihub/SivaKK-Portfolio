@@ -5,3 +5,9 @@ dist
 /.claude
 sushmita-the-series.zip
 src/data/portfolio copy.ts
+
+.env
+.env.*
+!.env.book.example
+private-book/
+*.private.zip

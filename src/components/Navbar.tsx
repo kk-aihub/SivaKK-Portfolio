@@ -23,7 +23,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
   });
 
   useEffect(() => {
-    const ids = ['top', ...order];
+    const ids = ['top', 'books', ...order];
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
@@ -64,12 +64,13 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
           solid || mobileNav ? 'bg-ink/80 backdrop-blur-xl' : 'bg-gradient-to-b from-black/80 to-transparent'
         }`}
       >
-        <div className="flex items-center gap-8 lg:gap-10">
+        <div className="flex items-center gap-5 xl:gap-10">
           <button type="button" onClick={() => go('top')} className="text-[22px]" aria-label="Back to top">
             <SeriesMark />
           </button>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-3 xl:gap-6 lg:flex" aria-label="Sections">
             <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
+            <NavLink label="Books" active={active === 'books'} onClick={() => go('books')} />
             {order.map((id) => (
               <NavLink key={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
             ))}
@@ -154,7 +155,7 @@ export default function Navbar({ order, profileId, onSwitch }: { order: SectionI
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            {[{ id: 'top', label: 'Home' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav })), { id: 'contact', label: "Let's Build" }].map((l, i) => (
+            {[{ id: 'top', label: 'Home' }, { id: 'books', label: 'Books' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav })), { id: 'contact', label: "Let's Build" }].map((l, i) => (
               <motion.button
                 key={l.id}
                 type="button"
@@ -182,3 +183,4 @@ function NavLink({ label, active, onClick }: { label: string; active: boolean; o
     </button>
   );
 }
+

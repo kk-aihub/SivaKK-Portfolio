@@ -18,6 +18,9 @@ import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeViewer';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
+import { BookAnnouncement, BookFeature } from './books/BookFeature';
+
+const BookRoutes = lazy(() => import('./books/BookRoutes'));
 
 // Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
@@ -38,6 +41,9 @@ function readStoredProfile(): ProfileId | null {
 }
 
 export default function App() {
+  if (/^\/books(?:\/|$)|^\/admin\/books(?:\/|$)/.test(window.location.pathname)) {
+    return <Suspense fallback={<div className="bk-route-loading">Opening the reading room…</div>}><BookRoutes /></Suspense>;
+  }
   return (
     <SmoothScrollProvider>
       <Series />
@@ -119,6 +125,7 @@ function Series() {
           <main>
             <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} profileId={profileId} />
             <ContinueWatching order={order} />
+            <BookFeature />
             {order.map((id) => (
               <Scene key={id} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
                 {sections[id]}
@@ -128,6 +135,8 @@ function Series() {
           </main>
         </motion.div>
       )}
+
+      <BookAnnouncement available={stage === 'home' && !playing && !project && !resumeOpen} />
 
       <Suspense fallback={null}>
         <AnimatePresence>{playing && <PlayIntro key="intro" onClose={closeIntro} />}</AnimatePresence>
@@ -151,3 +160,4 @@ function Series() {
     </LayoutGroup>
   );
 }
+
