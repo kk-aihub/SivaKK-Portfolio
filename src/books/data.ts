@@ -6,13 +6,78 @@ export const FRONT = '/books/vaazhkai-front.webp';
 export const BACK = '/books/vaazhkai-back.webp';
 
 export const chapters = [
-  ['Introduction', 6], ['What Is Life, Actually?', 8], ['The Person Behind Your Identity', 15],
-  ['Finding Your Purpose in a World Full of Expectations', 21], ['The Matrix You Never Realised You Were In', 27],
-  ['The Performance of Success', 33], ['The Pursuit of More: Pleasure, Desire and Satisfaction', 38],
-  ['The Mind Between Reality and Perception', 45], ['Stress, Emotions and the Art of Emotional Balance', 52],
-  ['Suffering, Failure and the Courage to Begin Again', 59], ['Love, Relationships and the Cost of Sacrifice', 66],
-  ['The Time Paradox — Building a Life Without Forgetting to Live', 75], ['Becoming the Architect of Your Own Life', 80],
-  ['Epilogue', 90], ['Practical exercises', 92], ['Research notes', 96], ['Your remarks', 99], ['About the author', 100],
+  [
+    "Introduction",
+    7
+  ],
+  [
+    "What Is Life, Actually?",
+    9
+  ],
+  [
+    "The Person Behind Your Identity",
+    17
+  ],
+  [
+    "Finding Your Purpose in a World Full of Expectations",
+    24
+  ],
+  [
+    "The Matrix You Never Realised You Were In",
+    31
+  ],
+  [
+    "The Performance of Success",
+    38
+  ],
+  [
+    "The Pursuit of More: Pleasure, Desire and Satisfaction",
+    44
+  ],
+  [
+    "The Mind Between Reality and Perception",
+    52
+  ],
+  [
+    "Stress, Emotions and the Art of Emotional Balance",
+    60
+  ],
+  [
+    "Suffering, Failure and the Courage to Begin Again",
+    69
+  ],
+  [
+    "Love, Relationships and the Cost of Sacrifice",
+    77
+  ],
+  [
+    "The Time Paradox — Building a Life Without Forgetting to Live",
+    87
+  ],
+  [
+    "Becoming the Architect of Your Own Life",
+    93
+  ],
+  [
+    "Epilogue",
+    104
+  ],
+  [
+    "Practical exercises",
+    106
+  ],
+  [
+    "Research notes",
+    110
+  ],
+  [
+    "Your remarks",
+    113
+  ],
+  [
+    "About the author",
+    114
+  ]
 ] as const;
 
 // Deliberately not the author's manuscript: a safe, clearly labelled design preview.

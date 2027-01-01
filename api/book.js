@@ -118,7 +118,7 @@ export default async function handler(req,res){
   }
   if(row.shares!==3)fail(403,'Confirm three shares before opening the book.');
   if(action==='page'||action==='image'){
-    const page=integer(req.query.page,1,100),meta=await storedPage(cfg,page);
+    const page=integer(req.query.page,1,115),meta=await storedPage(cfg,page);
     if(action==='page')return json(200,{page,text:meta.text,image:'/api/book?action=image&page='+page});
     if(!/^pages\/\d{3}\.webp$/.test(meta.path))fail(503,'Invalid page asset.');
     const image=await fetch(cfg.base+'/storage/v1/object/authenticated/vaazhkai-private/'+meta.path,{headers:{Authorization:'Bearer '+cfg.key,apikey:cfg.key}});
@@ -128,11 +128,11 @@ export default async function handler(req,res){
   const b=input(req);
   if(action==='heartbeat'){await rpc(cfg,'book_heartbeat',{p_id:row.id});return json(200,{ok:true});}
   if(action==='progress'){
-    const page=integer(b.page,1,100),viewed=integer(b.viewed,page,Math.min(100,page+1));
+    const page=integer(b.page,1,115),viewed=integer(b.viewed,page,Math.min(115,page+1));
     await rpc(cfg,'book_progress',{p_id:row.id,p_page:page,p_viewed:viewed});
   }else if(action==='complete'){
-    if(integer(b.page,1,100)!==100)fail(400,'Reach the final page first.');
-    if(row.furthest<100)fail(409,'Please allow the final page to save before finishing.');
+    if(integer(b.page,1,115)!==115)fail(400,'Reach the final page first.');
+    if(row.furthest<115)fail(409,'Please allow the final page to save before finishing.');
     await db(cfg,readerQuery(row.id),'PATCH',{completed:true,last_seen:new Date().toISOString()});
   }else if(action==='review'){
     if(!row.completed)fail(403,'Finish the book before submitting a review.');

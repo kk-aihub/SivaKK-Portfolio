@@ -37,7 +37,7 @@ test('preview is safe; live content and review moderation require server authori
       if(path==='rpc/book_confirm'){const row=readers.get(b.p_id);row.shares=Math.min(3,row.shares+1);return toJson(null);}
       if(path==='rpc/book_progress'){Object.assign(readers.get(b.p_id),{page:b.p_page,furthest:b.p_viewed});return toJson(null);}
       if(path==='rpc/book_heartbeat')return toJson(null);
-      if(path==='book_pages')return toJson([{page:100,text:'Private mocked page',path:'pages/100.webp'}]);
+      if(path==='book_pages')return toJson([{page:115,text:'Private mocked page',path:'pages/115.webp'}]);
       if(path==='book_reviews'){
         if(method==='POST'){reviews.push({...b,id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'});return toJson([b]);}
         if(method==='PATCH'){reviews[0].status=b.status;return toJson(reviews);}
@@ -57,12 +57,12 @@ test('preview is safe; live content and review moderation require server authori
     assert.equal((await call('page','GET',undefined,cookie+'tampered',{query:{page:1}})).status,401);
     for(let i=1;i<=3;i++){const c=await call('confirm','POST',{},cookie);assert.equal(c.body.shares,i);}
     assert.equal((await call('confirm','POST',{},cookie)).body.shares,3);
-    const pg=await call('page','GET',undefined,cookie,{query:{page:100}});assert.equal(pg.body.text,'Private mocked page');
+    const pg=await call('page','GET',undefined,cookie,{query:{page:115}});assert.equal(pg.body.text,'Private mocked page');
     assert.equal(pg.headers['Cache-Control'],'private, no-store, max-age=0');
     assert.equal((await call('review','POST',{rating:5,name:'Test',review:'test'},cookie)).status,403);
-    assert.equal((await call('complete','POST',{page:100},cookie)).status,409);
-    assert.equal((await call('progress','POST',{page:99,viewed:100},cookie)).status,200);
-    assert.equal((await call('complete','POST',{page:100},cookie)).body.completed,true);
+    assert.equal((await call('complete','POST',{page:115},cookie)).status,409);
+    assert.equal((await call('progress','POST',{page:114,viewed:115},cookie)).status,200);
+    assert.equal((await call('complete','POST',{page:115},cookie)).body.completed,true);
     assert.equal((await call('review','POST',{rating:5,name:'Test',review:'test'},cookie)).body.submitted,true);
     assert.equal(reviews[0].status,'pending');
     assert.equal((await call('reviews')).body.length,0);

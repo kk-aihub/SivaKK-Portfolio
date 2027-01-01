@@ -11,7 +11,6 @@ import {
   achievements,
   certifications,
   profile,
-  projects,
   type ProfileId,
 } from '../data/portfolio';
 import { useFinePointer } from '../hooks/useMedia';
@@ -71,7 +70,7 @@ export default function Hero({
   const glowX = useTransform(px, [-1, 1], ['-3%', '3%']);
 
   const meta = [
-    `${projects.length} Projects & Initiatives`,
+    `2 Major Projects · 5 Student Innovations`,
     `${achievements.length} Highlights`,
     `${certifications.length} Certifications`,
   ];
@@ -84,8 +83,8 @@ export default function Hero({
       depth: 1,
     },
     {
-      text: '250+ Members',
-      sub: 'Student community',
+      text: '2 Major Projects',
+      sub: 'Confidential · In progress',
       pos: 'right-[0%] top-[18%]',
       depth: -1,
     },
@@ -364,3 +363,4 @@ function FloatChip({
     </motion.div>
   );
 }
+

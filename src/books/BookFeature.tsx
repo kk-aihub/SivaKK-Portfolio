@@ -20,7 +20,7 @@ export function BookFeature() {
         <h2 id="bk-feature-title" className="bk-title">THE PURPOSE OF <span lang="ta">வாழ்க்கை</span></h2>
         <p className="bk-subtitle">{SUBTITLE}</p>
         <p>A reflection on life, clarity, identity and purpose. Twelve chapters to question what we take for granted, understand ourselves and live more deliberately.</p>
-        <div className="bk-meta"><span>12 chapters</span><span>100 pages</span><span>By Siva K K</span></div>
+        <div className="bk-meta"><span>12 chapters</span><span>115 pages</span><span>By Siva K K</span></div>
         <a className="bk-button bk-primary" href={BOOK_PATH}>Discover the book <span aria-hidden>↗</span></a>
       </div>
     </motion.div>

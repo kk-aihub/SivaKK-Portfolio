@@ -1,6 +1,7 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { achievements, certifications } from '../data/portfolio';
+import { activityArchive } from '../data/activityArchive';
 import { EASE, SectionHeading, Tilt } from './fx';
 import { RailButtons } from './Rail';
 
@@ -36,6 +37,10 @@ function Laurel({ side }: { side: 'l' | 'r' }) {
 }
 
 export default function Achievements() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const categories = ['All', ...new Set(activityArchive.map(a => a.category))];
+  const filtered = activityArchive.filter(a => (category === 'All' || a.category === category) && (a.title + a.role + a.date).toLowerCase().includes(query.toLowerCase()));
   const rail = useRef<HTMLDivElement>(null);
   const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
 
@@ -108,6 +113,19 @@ export default function Achievements() {
         ))}
       </div>
 
+      <div className="gutter mt-8">
+        <details className="rounded-2xl bg-ink-2 p-5 ring-1 ring-white/10">
+          <summary className="cursor-pointer font-semibold text-bone">Explore activity archive · {activityArchive.length} records</summary>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <input aria-label="Search activities" placeholder="Search activities" value={query} onChange={e=>setQuery(e.target.value)} className="min-w-0 flex-1 rounded-lg bg-black/40 p-3 text-sm ring-1 ring-white/10"/>
+            <select aria-label="Filter category" value={category} onChange={e=>setCategory(e.target.value)} className="rounded-lg bg-ink p-3 text-sm ring-1 ring-white/10">{categories.map(c=><option key={c}>{c}</option>)}</select>
+          </div>
+          <p className="mt-3 text-xs text-mist">Personal activity record · {filtered.length} results</p>
+          <div className="mt-4 grid max-h-[560px] gap-2 overflow-y-auto sm:grid-cols-2">
+            {filtered.map(a=><article key={a.id} className="rounded-lg bg-black/30 p-3"><p className="text-xs text-crimson-2">{a.category} · {a.role}</p><h4 className="mt-1 text-sm font-semibold">{a.title}</h4>{a.date&&<p className="mt-1 text-xs text-mist">{a.date}</p>}</article>)}
+          </div>
+        </details>
+      </div>
       <div className="mt-16">
         <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-2">
           <h3 className="font-sans text-lg font-semibold text-bone sm:text-2xl">
@@ -188,3 +206,4 @@ export default function Achievements() {
     </>
   );
 }
+

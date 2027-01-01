@@ -4,8 +4,8 @@ begin;
 create table if not exists public.book_readers (
   id uuid primary key default gen_random_uuid(),
   shares smallint not null default 0 check (shares between 0 and 3),
-  page smallint not null default 1 check (page between 1 and 100),
-  furthest smallint not null default 0 check (furthest between 0 and 100),
+  page smallint not null default 1 check (page between 1 and 115),
+  furthest smallint not null default 0 check (furthest between 0 and 115),
   completed boolean not null default false,
   referred_by uuid references public.book_readers(id),
   created_at timestamptz not null default now(),
@@ -14,13 +14,13 @@ create table if not exists public.book_readers (
   last_heartbeat timestamptz
 );
 create table if not exists public.book_pages (
-  page smallint primary key check (page between 1 and 100),
+  page smallint primary key check (page between 1 and 115),
   text text not null,
   path text not null
 );
 create table if not exists public.book_views (
   reader_id uuid not null references public.book_readers(id) on delete cascade,
-  page smallint not null check (page between 1 and 100),
+  page smallint not null check (page between 1 and 115),
   created_at timestamptz not null default now(),
   primary key (reader_id,page)
 );
@@ -66,7 +66,7 @@ $$;
 create or replace function public.book_progress(p_id uuid,p_page integer,p_viewed integer)
 returns void language plpgsql security invoker set search_path=public as $$
 begin
-  if p_page<1 or p_page>100 or p_viewed<p_page or p_viewed>least(100,p_page+1) then raise exception 'Invalid page'; end if;
+  if p_page<1 or p_page>115 or p_viewed<p_page or p_viewed>least(115,p_page+1) then raise exception 'Invalid page'; end if;
   update book_readers set page=p_page,furthest=greatest(furthest,p_viewed),last_seen=now() where id=p_id and shares=3;
   if found then
     insert into book_views(reader_id,page) select p_id,i from generate_series(p_page,p_viewed) i on conflict do nothing;

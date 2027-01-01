@@ -65,7 +65,7 @@ function Landing({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>
         <span className="bk-kicker">SIVA K K · BOOK 01</span><h1 className="bk-title">THE PURPOSE OF <span lang="ta">வாழ்க்கை</span></h1>
         <p className="bk-subtitle">{SUBTITLE}</p>
         <p>What does it mean to live, rather than simply exist? A thoughtful journey across identity, expectations, attention, emotions, relationships and the time we have.</p>
-        <div className="bk-meta"><span>12 chapters</span><span>100 pages</span><span>2027 · First edition</span></div>
+        <div className="bk-meta"><span>12 chapters</span><span>115 pages</span><span>2027 · First edition</span></div>
         {state.unlocked?<div className="bk-gate"><h2>Your copy is unlocked.</h2><p>{state.completed?'You have completed the book. Revisit any page anytime.':'Your reading room is ready. Make yourself comfortable.'}</p><a className="bk-button bk-primary" href={READ_PATH}>{state.page>1?'Continue reading':'Open the book'} ↗</a></div>:<ShareGate state={state} onChange={onChange}/>}
       </motion.div>
     </main>
@@ -99,12 +99,12 @@ function ReviewForm({state,onChange}: {state:ReaderState;onChange:(s:ReaderState
   const [rating,setRating]=useState(0),[name,setName]=useState(''),[review,setReview]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   return <div className="bk-review-form">
     <BookCover/><span className="bk-kicker">The final chapter</span><h1>Thank you for reading.</h1><p>What stayed with you? Share an honest reflection with the author.</p>
-    {state.submitted?<div className="bk-success" role="status">{state.mode==='demo'?'Preview feedback saved in this browser.':'Your review was received and is awaiting moderation.'}</div>:<form onSubmit={async e=>{e.preventDefault();if(!rating||!review.trim())return;setBusy(true);setError('');try{onChange(await change(state,'review',{rating,name:name.trim()||'Anonymous reader',review:review.trim()}));}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>
+    {state.submitted?<div className="bk-success" role="status">{state.mode==='demo'?'Preview feedback saved in this browser.':'Your review was received and is awaiting moderation.'}</div>:<form onSubmit={async e=>{e.preventDefault();if(!rating||!review.trim()||!name.trim())return;setBusy(true);setError('');try{onChange(await change(state,'review',{rating,name:name.trim(),review:review.trim()}));}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>
       <fieldset><legend>Your rating</legend><div className="bk-rating">{[1,2,3,4,5].map(n=><button key={n} type="button" className={n<=rating?'chosen':''} onClick={()=>setRating(n)} aria-label={n+' stars'} aria-pressed={n===rating}>{n<=rating?'★':'☆'}</button>)}</div></fieldset>
-      <label>Display name (optional)<input className="bk-input" value={name} onChange={e=>setName(e.target.value)} maxLength={60} placeholder="Anonymous reader"/></label>
+      <label>Display name (required)<input className="bk-input" value={name} onChange={e=>setName(e.target.value)} maxLength={60} required placeholder="Your name"/></label>
       <label>Your reflection<textarea className="bk-input" value={review} onChange={e=>setReview(e.target.value)} required maxLength={1000} rows={4} placeholder="What did this book make you think about?"/></label>
       <p className="bk-small">Your rating, chosen name and review may appear publicly only after author approval. Do not include private contact information.</p>
-      <button className="bk-button bk-primary" disabled={busy||rating===0||!review.trim()}>{busy?'Sending…':'Submit review'}</button>
+      <button className="bk-button bk-primary" disabled={busy||rating===0||!review.trim()||!name.trim()}>{busy?'Sending…':'Submit review'}</button>
       {error&&<ErrorBox message={error}/>}
     </form>}
     <a className="bk-button bk-quiet" href={BOOK_PATH}>Back to book details</a>
@@ -113,7 +113,7 @@ function ReviewForm({state,onChange}: {state:ReaderState;onChange:(s:ReaderState
 }
 
 function Reader({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)=>void}) {
-  const total=state.mode==='demo'?demoPages.length:100;
+  const total=state.mode==='demo'?demoPages.length:115;
   const wide=useMedia('(min-width: 900px) and (min-height: 560px)');
   const reduced=useReducedMotionPref();
   const [prefs]=useState(loadPrefs);
