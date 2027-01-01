@@ -28,23 +28,38 @@ function ShareGate({state,onChange}: {state:ReaderState;onChange:(s:ReaderState)
       setReady(true);
     }catch(e){if((e as Error).name!=='AbortError')setError('Sharing is unavailable. Copy the link below.');}
   };
-  const confirm=async()=>{
-    if(!ready||busy||state.unlocked)return;
-    setBusy(true);setError('');
-    try{const n=await change(state,'confirm');onChange(n);setReady(false);setNotice('');}
-    catch(e){setError((e as Error).message);}finally{setBusy(false);}
-  };
+const confirm = async () => {
+  if (!ready || busy || state.unlocked) return;
+  setBusy(true);
+  setError('');
+
+  try {
+    let n = state;
+
+    while (n.shares < 3) {
+      n = await change(n, 'confirm');
+      onChange(n);
+    }
+
+    setReady(false);
+    setNotice('');
+  } catch (e) {
+    setError((e as Error).message);
+  } finally {
+    setBusy(false);
+  }
+};
   return <section className="bk-gate" aria-labelledby="bk-gate-title">
     <div className="bk-kicker">A gift worth sharing</div>
     <h2 id="bk-gate-title">Unlock your free copy.</h2>
-    <p>Share the book link with three people, then confirm each share. No account or payment needed. An anonymous browser session remembers your access and reading activity; referral visits and approximate reading time help the author understand readership.</p>
+    <p>Share the book link with three people, then confirm all three shares at once. No account or payment needed. An anonymous browser session remembers your access and reading activity; referral visits and approximate reading time help the author understand readership.</p>
     <div className="bk-share-steps" aria-label={state.shares+' out of 3 self-confirmed shares'}>{[1,2,3].map(n=><div key={n} className={state.shares>=n?'done':''}><span>{state.shares>=n?'✓':n}</span><small>Share {n}</small></div>)}</div>
     <p className="bk-small">{state.shares} of 3 confirmed by you. We cannot see or verify private messages or recipients.</p>
     <a className="bk-button bk-whatsapp" href={'https://wa.me/?text='+encodeURIComponent(message)} target="_blank" rel="noopener noreferrer" onClick={()=>{setReady(true);setNotice('After sending the message, return here to confirm.');}}>Share on WhatsApp ↗</a>
     <button className="bk-button bk-quiet" onClick={share}>Share or copy link</button>
     <input className="bk-input bk-share-link" readOnly value={link} aria-label="Book share link" onFocus={e=>e.target.select()} onCopy={()=>setReady(true)}/>
     {notice&&<p role="status" className="bk-small">{notice}</p>}
-    <button className="bk-button bk-primary" disabled={!ready||busy} onClick={confirm}>{busy?'Saving…':'I shared with one person'}</button>
+    <button className="bk-button bk-primary" disabled={!ready||busy} onClick={confirm}>{busy?'Saving…':'I shared with 3 people -Unlock book'}</button>
     {error&&<ErrorBox message={error}/>}
   </section>;
 }
